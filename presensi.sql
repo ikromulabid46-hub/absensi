@@ -124,19 +124,27 @@ CREATE TABLE `karyawan` (
   `nik` char(5) NOT NULL,
   `nama_lengkap` varchar(100) NOT NULL,
   `jabatan` varchar(20) NOT NULL,
-  `no_hp` varchar(13) NOT NULL,
+  `no_hp` varchar(15) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `kode_dept` char(3) DEFAULT NULL,
   `foto` varchar(255) DEFAULT NULL,
   `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `remember_token` varchar(100) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `remember_token` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   PRIMARY KEY (`nik`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `karyawan` */
 
-insert  into `karyawan`(`nik`,`nama_lengkap`,`jabatan`,`no_hp`,`kode_dept`,`foto`,`password`,`remember_token`) values 
-('1234','Ridik widiyanto','IT','089283921910','TAA',NULL,'$2y$12$XO5FqdD01/qVeax7J2HuHuBTWsZEPQBgQIt9rFkSfAqeAfIbTmXbO','-'),
-('12345','IkromulAbid1234','Direktur','081365955280','APN','12345-1758121399.png','$2y$12$0QjpvDe53P1wNZP5EKeuuej94RNSfYcFh6hnxbOrVCJM3VWWKCpjq','CijAN6HyzIWuN4nzpLqqDEu9rETCKQbMdDzsWPrnDSigHSRPuhirghWRN8cF');
+insert  into `karyawan`(`nik`,`nama_lengkap`,`jabatan`,`no_hp`,`kode_dept`,`foto`,`password`,`created_at`,`updated_at`,`remember_token`) values 
+('12111','Sabda Adjie','Supervisor','081365955288','KIR',NULL,'$2y$12$lp11/BxHCL6ltZ/0/SNpVOPN0RMGk5MvqRQJLPWuf1Y87Ugz7bO6.','2025-09-28 21:50:49','2025-09-28 21:50:49',NULL),
+('12112','Sinta Marino','Manager','0813934839','KIR','1759071193_statistik.png','$2y$12$EQO7/wwV3YkSSR7VwOEsMuuV9ciB28CEiOe6LlJzBFpMpV3GLCYs6','2025-09-28 21:53:13','2025-09-28 21:53:13',NULL),
+('12333','Chandra','IT','081329182919','APN',NULL,'$2y$12$0QjpvDe53P1wNZP5EKeuuej94RNSfYcFh6hnxbOrVCJM3VWWKCpjq',NULL,NULL,'QvOShypsmOmwvGQK6xiUTC8o0LQpgKE4NL1dGHVVxFrKPSRFc23V8mqC20nL'),
+('1234','Ridik widiyanto','IT','089283921910','TAA',NULL,'$2y$12$XO5FqdD01/qVeax7J2HuHuBTWsZEPQBgQIt9rFkSfAqeAfIbTmXbO',NULL,NULL,'i11tIj5gXADlN2x50nQt98o3Ya1vG6rtxzAeIPEniOGplVQLzfcctdsbjMNp'),
+('12344','Agung Geri','IT','081239489348','KIR',NULL,'$2y$12$0QjpvDe53P1wNZP5EKeuuej94RNSfYcFh6hnxbOrVCJM3VWWKCpjq',NULL,NULL,'-'),
+('12345','IkromulAbid1234','Direktur','081365955280','APN','12345-1758121399.png','$2y$12$0QjpvDe53P1wNZP5EKeuuej94RNSfYcFh6hnxbOrVCJM3VWWKCpjq',NULL,NULL,'awoVsWp1u0lx3OBM3e3YktW5CyhJmQBT26TOpLIgNHbCxxwDpLQx46JCxt0i'),
+('12356','Novaldi','IT','081239842389','SMS',NULL,'$2y$12$0QjpvDe53P1wNZP5EKeuuej94RNSfYcFh6hnxbOrVCJM3VWWKCpjq',NULL,NULL,'-'),
+('12387','JAY','Manager','081238932982','TAA',NULL,'$2y$12$0QjpvDe53P1wNZP5EKeuuej94RNSfYcFh6hnxbOrVCJM3VWWKCpjq',NULL,NULL,'-');
 
 /*Table structure for table `migrations` */
 
@@ -181,14 +189,26 @@ CREATE TABLE `pengajuan_izin` (
   `keterangan` varchar(255) DEFAULT NULL,
   `status_approved` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `pengajuan_izin` */
 
 insert  into `pengajuan_izin`(`id`,`nik`,`tgl_izin`,`status`,`keterangan`,`status_approved`) values 
 (1,'12345','2025-09-26','s','das','1'),
 (2,'12345','2025-09-26','s','fds','2'),
-(3,'12345','2025-09-21','i','dsaAS','1');
+(3,'12345','2025-09-21','i','dsaAS','1'),
+(4,'12345','2025-10-21','i','sakit','1'),
+(5,'12345','2025-11-12','i','Putus Cinta','0'),
+(6,'12345','2025-11-14','i','Liburan Keluarga','0'),
+(7,'12345','2025-11-16','i','Lagi Mager','0'),
+(8,'12345','2025-11-02','i','Liburan','0'),
+(9,'12345','2025-11-27','i','Liburan Ke Eropa','0'),
+(10,'1234','2025-11-05','s','Sakit Hati','0'),
+(11,'1234','2025-11-07','s','Sakit Mag','0'),
+(12,'1234','2025-11-19','s','Sakit Gigi','0'),
+(13,'1234','2025-11-26','s','Sakit Demam Berdarah','0'),
+(14,'1234','2025-11-28','s','Sakit Tifus','0'),
+(15,'1234','2025-11-30','s','Sakit karena di tinggalkan oleh dirinya','2');
 
 /*Table structure for table `presensi` */
 
@@ -205,7 +225,7 @@ CREATE TABLE `presensi` (
   `lokasi_in` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `lokasi_out` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=44 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `presensi` */
 
@@ -213,7 +233,14 @@ insert  into `presensi`(`id`,`nik`,`tgl_presensi`,`jam_in`,`jam_out`,`foto_in`,`
 (33,'12345','2025-09-16','01:13:16','01:13:29','12345-2025-09-16-in.png','12345-2025-09-16-out.png','-5.3936128, 105.2639232','-5.3936128, 105.2639232'),
 (34,'12345','2025-09-15','01:14:02','01:14:15','12345-2025-09-15-in.png','12345-2025-09-15-out.png','-5.3936128, 105.2639232','-5.3936128, 105.2639232'),
 (35,'1234','2025-09-15','03:24:12','03:24:43','1234-2025-09-15-in.png','1234-2025-09-15-out.png','-5.358758, 105.2898772','-5.3936128, 105.2639232'),
-(36,'12345','2025-09-21','17:49:37','17:49:53','12345-2025-09-21-in.png','12345-2025-09-21-out.png','-5.358564, 105.28989','-5.358564, 105.28989');
+(36,'12345','2025-09-30','17:49:37','17:49:53','12345-2025-09-21-in.png','12345-2025-09-21-out.png','-5.358564, 105.28989','-5.358564, 105.28989'),
+(37,'12345','2025-09-30','23:34:42','23:34:57','12345-2025-09-30-in.png','12345-2025-09-30-out.png','-5.3659, 105.2294','-5.3659, 105.2294'),
+(38,'12111','2025-09-30','23:36:57','23:37:10','12111-2025-09-30-in.png','12111-2025-09-30-out.png','-5.3659, 105.2294','-5.3659, 105.2294'),
+(39,'12112','2025-09-30','23:37:42','23:37:58','12112-2025-09-30-in.png','12112-2025-09-30-out.png','-5.3659, 105.2294','-5.3659, 105.2294'),
+(40,'12333','2025-09-30','23:38:42','23:40:43','12333-2025-09-30-in.png','12333-2025-09-30-out.png','-5.3659, 105.2294','-5.3659, 105.2294'),
+(41,'1234','2025-09-30','07:42:43','23:42:58','1234-2025-09-30-in.png','1234-2025-09-30-out.png','-5.3659, 105.2294','-5.3659, 105.2294'),
+(42,'12344','2025-09-30','07:43:40','23:43:52','12344-2025-09-30-in.png','12344-2025-09-30-out.png','-5.3659, 105.2294','-5.3659, 105.2294'),
+(43,'12345','2025-10-01','00:02:50',NULL,'12345-2025-10-01-in.png',NULL,'-5.3659, 105.2294',NULL);
 
 /*Table structure for table `sessions` */
 
@@ -234,18 +261,10 @@ CREATE TABLE `sessions` (
 /*Data for the table `sessions` */
 
 insert  into `sessions`(`id`,`user_id`,`ip_address`,`user_agent`,`payload`,`last_activity`) values 
-('43sXUvqiAX5FhE1WXve5zpMky3xIpZMEnjGqQLYk',1,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTo0OntzOjY6Il90b2tlbiI7czo0MDoiM0xTNENaQmlnN0NQdzdxakQ0dFZRRzM0QnMzb0FOb1l0Zm9JMW04dyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzA6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9rYXJ5YXdhbiI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTE6ImxvZ2luX3VzZXJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO30=',1758635907),
-('8uqJXMPSB9Gh1HKe9hHaLWuNDBbUnuMYRYsrPPJL',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoieGZSd1RMVm5uQ2U5bDI5M2lCMENhamdPUXBvUXZBRWJOdDBMcGd4SCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9fX21hbmlmZXN0Lmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19',1758449781),
-('AgK9ftAoKRh0sXsJHUGFU7UvuPWiwRTKf0lCbUWr',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoia1dvZTRqbG1qQUFOUmdGbjlQaGhiaVkyRHZpVVdNc2lJTDhiUlRvTiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9fX21hbmlmZXN0Lmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19',1758449743),
-('jgtHGvuTI3ijiHOa34tX3vhDY7tMFktoUtoaiwoc',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoiUDh0RzVHUWJCM1lhYmhyR1I1cFpBRmpoMWZJNkpyNDNyWjllWHBzYyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9fX21hbmlmZXN0Lmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19',1758450076),
-('KT9WHGtRcNBvfAYAxU4LJ2OLbMkIrHQKn2p2A3M1',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoiejJyMW9vOW5FZ3ZFRDlwQWRSb2FzRmZOZkp6Z2JRUHNhbHR1bVdHSyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9fX21hbmlmZXN0Lmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19',1758449796),
-('lZruD4BF8Pv8K3rMd4Xo1oWiNndibx802NjMiBwI',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoiUWlON0ZrM0RiNDk4R1IybENPN1MwREVwSm9nbDB6SlM1MVJXcVhTNyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9fX21hbmlmZXN0Lmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19',1758632283),
-('nixfNZ0bKSil8EjoVU3xsZyamBFE56OZxFe7zMxB',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoiYjdDSGRpU3RKSVpXU0UzRmw4cHNBdWY0R1hLamROQTdsaWc2UlVlRSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9fX21hbmlmZXN0Lmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19',1758449778),
-('QpuJLF3GNzyA2PwdMgWuGubLoBsLckPxcY8mXrkW',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoiaVAybzJCR0dmVnZmZXlLRzlxYklNSVNESzFEZHExNzdYRFFDUFM4RCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9fX21hbmlmZXN0Lmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19',1758449785),
-('tQUOX9UZC2Y5RGZYuug3ZSIUFdsV5P5g7WKLhIgm',1,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTo2OntzOjY6Il90b2tlbiI7czo0MDoiNFdNR0ZHMHVlcm8zSkFyV21qOTJXV2RlSWVRT3Y2Smk0MjVKOHBweCI7czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czoyNjoiaHR0cDovLzEyNy4wLjAuMTo4MDAwL2l6aW4iO31zOjk6Il9wcmV2aW91cyI7YToxOntzOjM6InVybCI7czozNjoiaHR0cDovLzEyNy4wLjAuMTo4MDAwL2Rhc2hib2FyZGFkbWluIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MToibG9naW5fdXNlcl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7czo1NToibG9naW5fa2FyeWF3YW5fNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxMjM0NTt9',1758463610),
-('Vt6vx7C5Iz9ZTrOAlW1cr35zRc6CM9RV0i1Rl3KK',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoiejNLWFdGOTljUnFzeEVUNEt6V05IbTRhaFpYVU93cjBJUFZYTlU3TyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9fX21hbmlmZXN0Lmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19',1758451734),
-('wBrUeneL7V2UKTGxxJMKcUgLZHFnq6LwHsk4mKC2',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoibjNDR3R0QUtKNkhjYmVGNER4eW9JSWMyRHJJbVFsTnBPZGYxSkpqMSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9fX21hbmlmZXN0Lmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19',1758449285),
-('YMzemqANWFvgqHsGmu4hNYLKXxTAVQmEcC6cIprW',1,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36','YTo2OntzOjY6Il90b2tlbiI7czo0MDoia3QyUENQZ0E4SEVaNkNTMTk2WU9jTkgyTUZHY0dKbkllUXF6NWw1MyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzY6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9kYXNoYm9hcmRhZG1pbiI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6MzoidXJsIjthOjE6e3M6ODoiaW50ZW5kZWQiO3M6MzY6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9kYXNoYm9hcmRhZG1pbiI7fXM6NTE6ImxvZ2luX3VzZXJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO3M6NTU6ImxvZ2luX2thcnlhd2FuXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTIzNDU7fQ==',1758452779);
+('1tVQsvI1zfGUTlu957320d4o99mWROzXo5vAPq3z',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36','YTo1OntzOjY6Il90b2tlbiI7czo0MDoiWm9PSXc0ZFVEa0kyRkNWcFBVSlQ4eFFFWGtIRHJHRWY0RFlhc3JoaiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NDQ6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9pemluL3NlcnZpY2Utd29ya2VyLmpzIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MToibG9naW5fdXNlcl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE7czo1NToibG9naW5fa2FyeWF3YW5fNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7czo0OiIxMjM0Ijt9',1762230097),
+('JbcpTcLhokTfFwna3qvIBIgYgshefoasDv8RWXvX',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoicDlpMnR5djVPZk1OZXBWWWZKYVhFV1hWcmZzS0plZ043R0VudWhUYyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9fX21hbmlmZXN0Lmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19',1762225538),
+('rrJBgmNEOsRAVQHsgZIpg0cy6b6kGlkVZV5vsU5x',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoiaXRiWXg4Tjd4cFVnUmk0N252U0xwM1V4dHRLZTFtRDJhUFYwUkVkNSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9fX21hbmlmZXN0Lmpzb24iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19',1762225545),
+('YPa7VAU2ZCUdR9leKhxzuA1dEgXehiG6u6kPV16h',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoib1BiN0tiYmRaUTFqYmxqc21hcDJHaGxtMVViU212S3EyUWlqQklORCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9wYW5lbCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=',1762317704);
 
 /*Table structure for table `users` */
 
